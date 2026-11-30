@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m transcript_quote_check samples/good.md samples/good.vtt
+set +e
+python3 -B -m transcript_quote_check samples/fake-quote.md samples/good.vtt
+rc=$?
+set -e
+if [ "$rc" -ne 1 ]; then
+    exit 1
+fi
