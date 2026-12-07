@@ -1,3 +1,4 @@
+import sys
 from typing import List, TextIO
 from .load import InputError, read_text
 from .quotes import check_quotes, find_quotes
@@ -21,3 +22,8 @@ def main(argv: List[str], stdout: TextIO, stderr: TextIO) -> int:
     output, code = render(argv[1], argv[0], transcript, check_quotes(find_quotes(briefing), transcript.cues))
     stdout.write(output)
     return code
+
+
+def main_cli() -> int:
+    """Console-script entry point."""
+    return main(sys.argv[1:], sys.stdout, sys.stderr)
